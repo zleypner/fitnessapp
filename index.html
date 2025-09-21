@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FitPlan - Personalized Fitness Routines</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>FitPlan</h1>
+            <p>Your personalized fitness journey starts here</p>
+        </header>
+
+        <main>
+            <div id="form-section" class="section active">
+                <h2>Tell us about your fitness goals</h2>
+                <form id="fitness-form">
+                    <div class="form-group">
+                        <label for="age">Age</label>
+                        <input type="number" id="age" name="age" min="13" max="100" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="goals">Primary Fitness Goal</label>
+                        <select id="goals" name="goals" required>
+                            <option value="">Select your goal</option>
+                            <option value="weight-loss">Weight Loss</option>
+                            <option value="muscle-gain">Muscle Gain</option>
+                            <option value="endurance">Improve Endurance</option>
+                            <option value="strength">Build Strength</option>
+                            <option value="general-fitness">General Fitness</option>
+                            <option value="flexibility">Improve Flexibility</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="days-per-week">How many days per week can you exercise?</label>
+                        <select id="days-per-week" name="daysPerWeek" required>
+                            <option value="">Select days</option>
+                            <option value="2">2 days</option>
+                            <option value="3">3 days</option>
+                            <option value="4">4 days</option>
+                            <option value="5">5 days</option>
+                            <option value="6">6 days</option>
+                            <option value="7">7 days</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="time-per-session">How much time do you have per session?</label>
+                        <select id="time-per-session" name="timePerSession" required>
+                            <option value="">Select duration</option>
+                            <option value="15">15 minutes</option>
+                            <option value="30">30 minutes</option>
+                            <option value="45">45 minutes</option>
+                            <option value="60">1 hour</option>
+                            <option value="90">1.5 hours</option>
+                            <option value="120">2 hours</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="fitness-level">Current Fitness Level</label>
+                        <select id="fitness-level" name="fitnessLevel" required>
+                            <option value="">Select level</option>
+                            <option value="beginner">Beginner</option>
+                            <option value="intermediate">Intermediate</option>
+                            <option value="advanced">Advanced</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="injuries">Do you have any injuries or physical limitations?</label>
+                        <textarea id="injuries" name="injuries" placeholder="Describe any injuries, joint issues, or physical limitations (optional)"></textarea>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="equipment">Available Equipment</label>
+                        <div class="checkbox-group">
+                            <label><input type="checkbox" name="equipment" value="bodyweight"> Bodyweight only</label>
+                            <label><input type="checkbox" name="equipment" value="dumbbells"> Dumbbells</label>
+                            <label><input type="checkbox" name="equipment" value="barbell"> Barbell</label>
+                            <label><input type="checkbox" name="equipment" value="resistance-bands"> Resistance Bands</label>
+                            <label><input type="checkbox" name="equipment" value="cardio-machine"> Cardio Machine</label>
+                            <label><input type="checkbox" name="equipment" value="gym-access"> Full Gym Access</label>
+                        </div>
+                    </div>
+
+                    <button type="submit" class="btn-primary">Generate My Routine</button>
+                </form>
+            </div>
+
+            <div id="routine-section" class="section">
+                <h2>Your Personalized Routine</h2>
+                <div id="routine-content"></div>
+                <button id="back-btn" class="btn-secondary">Modify My Goals</button>
+            </div>
+        </main>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
