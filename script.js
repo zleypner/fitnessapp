@@ -1,3 +1,106 @@
+class LanguageManager {
+    constructor() {
+        this.currentLang = 'en';
+        this.translations = {
+            en: {
+                loadingText: 'Generating your personalized routine...',
+                restDay: 'Rest Day',
+                activeRecovery: 'Active recovery',
+                generalTips: 'General Tips',
+                remember: 'Remember',
+                tips: [
+                    'Start with lighter weights and focus on form',
+                    'Stay hydrated throughout your workout',
+                    'Get adequate rest between workout days',
+                    'Track your progress and adjust as needed',
+                    'Listen to your body and rest when needed'
+                ],
+                injuryWarning: 'You mentioned having injuries or limitations',
+                injuryAdvice: 'Please consult with a healthcare provider before starting any new exercise program. Listen to your body and stop if you experience pain.',
+                sets: 'Sets',
+                reps: 'Reps',
+                days: ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday', 'Sunday']
+            },
+            es: {
+                loadingText: 'Generando tu rutina personalizada...',
+                restDay: 'Día de Descanso',
+                activeRecovery: 'Recuperación activa',
+                generalTips: 'Consejos Generales',
+                remember: 'Recuerda',
+                tips: [
+                    'Comienza con pesos ligeros y enfócate en la forma',
+                    'Mantente hidratado durante tu entrenamiento',
+                    'Descansa adecuadamente entre días de entrenamiento',
+                    'Rastrea tu progreso y ajústalo según sea necesario',
+                    'Escucha a tu cuerpo y descansa cuando sea necesario'
+                ],
+                injuryWarning: 'Mencionaste tener lesiones o limitaciones',
+                injuryAdvice: 'Por favor consulta con un profesional de la salud antes de comenzar cualquier programa de ejercicio nuevo. Escucha a tu cuerpo y detente si experimentas dolor.',
+                sets: 'Series',
+                reps: 'Repeticiones',
+                days: ['Lunes', 'Martes', 'Miércoles', 'Jueves', 'Viernes', 'Sábado', 'Domingo']
+            }
+        };
+        this.init();
+    }
+
+    init() {
+        const langToggle = document.getElementById('lang-toggle');
+        langToggle.addEventListener('click', () => this.toggleLanguage());
+    }
+
+    toggleLanguage() {
+        this.currentLang = this.currentLang === 'en' ? 'es' : 'en';
+        this.updateLanguage();
+        this.updateLangButton();
+    }
+
+    updateLanguage() {
+        const elements = document.querySelectorAll('[data-en]');
+        elements.forEach(element => {
+            const enText = element.getAttribute('data-en');
+            const esText = element.getAttribute('data-es');
+
+            if (this.currentLang === 'es' && esText) {
+                element.textContent = esText;
+            } else if (this.currentLang === 'en' && enText) {
+                element.textContent = enText;
+            }
+        });
+
+        const placeholderElements = document.querySelectorAll('[data-en-placeholder]');
+        placeholderElements.forEach(element => {
+            const enPlaceholder = element.getAttribute('data-en-placeholder');
+            const esPlaceholder = element.getAttribute('data-es-placeholder');
+
+            if (this.currentLang === 'es' && esPlaceholder) {
+                element.placeholder = esPlaceholder;
+            } else if (this.currentLang === 'en' && enPlaceholder) {
+                element.placeholder = enPlaceholder;
+            }
+        });
+
+        document.documentElement.lang = this.currentLang;
+    }
+
+    updateLangButton() {
+        const langText = document.querySelector('.lang-text');
+        const flag = document.querySelector('.flag');
+
+        if (this.currentLang === 'es') {
+            langText.textContent = 'EN';
+            flag.textContent = '🇺🇸';
+        } else {
+            langText.textContent = 'ES';
+            flag.textContent = '🇪🇸';
+        }
+    }
+
+    getText(key) {
+        return this.translations[this.currentLang][key] || this.translations['en'][key];
+    }
+}
+
 class FitnessRoutineGenerator {
     constructor() {
         this.form = document.getElementById('fitness-form');
@@ -5,6 +108,7 @@ class FitnessRoutineGenerator {
         this.routineSection = document.getElementById('routine-section');
         this.routineContent = document.getElementById('routine-content');
         this.backBtn = document.getElementById('back-btn');
+        this.languageManager = new LanguageManager();
 
         this.init();
     }
@@ -12,6 +116,25 @@ class FitnessRoutineGenerator {
     init() {
         this.form.addEventListener('submit', (e) => this.handleFormSubmit(e));
         this.backBtn.addEventListener('click', () => this.showForm());
+        this.setupConditionalFields();
+    }
+
+    setupConditionalFields() {
+        const hasInjuriesCheckbox = document.getElementById('has-injuries');
+        const injuriesDetails = document.getElementById('injuries-details');
+        const injuriesTextarea = document.getElementById('injuries');
+
+        hasInjuriesCheckbox.addEventListener('change', () => {
+            if (hasInjuriesCheckbox.checked) {
+                injuriesDetails.style.display = 'block';
+                injuriesDetails.classList.add('show');
+                injuriesTextarea.focus();
+            } else {
+                injuriesDetails.style.display = 'none';
+                injuriesDetails.classList.remove('show');
+                injuriesTextarea.value = '';
+            }
+        });
     }
 
     handleFormSubmit(e) {
@@ -281,8 +404,10 @@ class FitnessRoutineGenerator {
         const adjustedExercises = this.adjustForTime(exercises, userData.timePerSession);
         const finalExercises = this.adjustForInjuries(adjustedExercises, userData.injuries);
 
+        const days = this.languageManager.getText('days');
+
         return {
-            day: ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday', 'Sunday'][dayIndex],
+            day: days[dayIndex],
             type: todayType,
             exercises: finalExercises
         };
@@ -411,7 +536,8 @@ class FitnessRoutineGenerator {
     }
 
     showLoading() {
-        this.routineContent.innerHTML = '<div class="loading">Generating your personalized routine...</div>';
+        const loadingText = this.languageManager.getText('loadingText');
+        this.routineContent.innerHTML = `<div class="loading">${loadingText}</div>`;
         this.showRoutine();
     }
 
@@ -419,22 +545,28 @@ class FitnessRoutineGenerator {
         let html = '';
 
         if (userData.injuries) {
+            const injuryWarning = this.languageManager.getText('injuryWarning');
+            const injuryAdvice = this.languageManager.getText('injuryAdvice');
             html += `
                 <div class="injury-note">
-                    <strong>Important:</strong> You mentioned having injuries or limitations: "${userData.injuries}".
-                    Please consult with a healthcare provider before starting any new exercise program.
-                    Listen to your body and stop if you experience pain.
+                    <strong>Important:</strong> ${injuryWarning}: "${userData.injuries}".
+                    ${injuryAdvice}
                 </div>
             `;
         }
+
+        const restDay = this.languageManager.getText('restDay');
+        const activeRecovery = this.languageManager.getText('activeRecovery');
+        const sets = this.languageManager.getText('sets');
+        const reps = this.languageManager.getText('reps');
 
         routine.forEach(day => {
             if (day.type === 'rest') {
                 html += `
                     <div class="routine-day">
-                        <h3>${day.day} - Rest Day</h3>
+                        <h3>${day.day} - ${restDay}</h3>
                         <div class="rest-day">
-                            <p>Active recovery: ${day.activities.join(', ')}</p>
+                            <p>${activeRecovery}: ${day.activities.join(', ')}</p>
                         </div>
                     </div>
                 `;
@@ -449,8 +581,8 @@ class FitnessRoutineGenerator {
                         <div class="exercise">
                             <h4>${exercise.name}</h4>
                             <div class="exercise-details">
-                                <strong>Sets:</strong> ${exercise.sets} |
-                                <strong>Reps:</strong> ${exercise.reps}
+                                <strong>${sets}:</strong> ${exercise.sets} |
+                                <strong>${reps}:</strong> ${exercise.reps}
                                 ${exercise.notes ? `<br><em>${exercise.notes}</em>` : ''}
                             </div>
                         </div>
@@ -461,17 +593,17 @@ class FitnessRoutineGenerator {
             }
         });
 
+        const generalTips = this.languageManager.getText('generalTips');
+        const remember = this.languageManager.getText('remember');
+        const tips = this.languageManager.getText('tips');
+
         html += `
             <div class="routine-day">
-                <h3>General Tips</h3>
+                <h3>${generalTips}</h3>
                 <div class="exercise">
-                    <h4>Remember</h4>
+                    <h4>${remember}</h4>
                     <div class="exercise-details">
-                        • Start with lighter weights and focus on form<br>
-                        • Stay hydrated throughout your workout<br>
-                        • Get adequate rest between workout days<br>
-                        • Track your progress and adjust as needed<br>
-                        • Listen to your body and rest when needed
+                        • ${tips.join('<br>• ')}
                     </div>
                 </div>
             </div>

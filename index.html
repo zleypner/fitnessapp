@@ -9,93 +9,104 @@
 <body>
     <div class="container">
         <header>
-            <h1>FitPlan</h1>
-            <p>Your personalized fitness journey starts here</p>
+            <div class="language-toggle">
+                <button id="lang-toggle" class="lang-btn">
+                    <span class="flag">🇪🇸</span>
+                    <span class="lang-text" data-en="ES" data-es="EN">ES</span>
+                </button>
+            </div>
+            <h1 data-en="FitPlan" data-es="FitPlan">FitPlan</h1>
+            <p data-en="Your personalized fitness journey starts here" data-es="Tu viaje de fitness personalizado comienza aquí">Your personalized fitness journey starts here</p>
         </header>
 
         <main>
             <div id="form-section" class="section active">
-                <h2>Tell us about your fitness goals</h2>
+                <h2 data-en="Tell us about your fitness goals" data-es="Cuéntanos sobre tus objetivos de fitness">Tell us about your fitness goals</h2>
                 <form id="fitness-form">
                     <div class="form-group">
-                        <label for="age">Age</label>
+                        <label for="age" data-en="Age" data-es="Edad">Age</label>
                         <input type="number" id="age" name="age" min="13" max="100" required>
                     </div>
 
                     <div class="form-group">
-                        <label for="goals">Primary Fitness Goal</label>
+                        <label for="goals" data-en="Primary Fitness Goal" data-es="Objetivo Principal de Fitness">Primary Fitness Goal</label>
                         <select id="goals" name="goals" required>
-                            <option value="">Select your goal</option>
-                            <option value="weight-loss">Weight Loss</option>
-                            <option value="muscle-gain">Muscle Gain</option>
-                            <option value="endurance">Improve Endurance</option>
-                            <option value="strength">Build Strength</option>
-                            <option value="general-fitness">General Fitness</option>
-                            <option value="flexibility">Improve Flexibility</option>
+                            <option value="" data-en="Select your goal" data-es="Selecciona tu objetivo">Select your goal</option>
+                            <option value="weight-loss" data-en="Weight Loss" data-es="Pérdida de Peso">Weight Loss</option>
+                            <option value="muscle-gain" data-en="Muscle Gain" data-es="Ganancia Muscular">Muscle Gain</option>
+                            <option value="endurance" data-en="Improve Endurance" data-es="Mejorar Resistencia">Improve Endurance</option>
+                            <option value="strength" data-en="Build Strength" data-es="Desarrollar Fuerza">Build Strength</option>
+                            <option value="general-fitness" data-en="General Fitness" data-es="Fitness General">General Fitness</option>
+                            <option value="flexibility" data-en="Improve Flexibility" data-es="Mejorar Flexibilidad">Improve Flexibility</option>
                         </select>
                     </div>
 
                     <div class="form-group">
-                        <label for="days-per-week">How many days per week can you exercise?</label>
+                        <label for="days-per-week" data-en="How many days per week can you exercise?" data-es="¿Cuántos días por semana puedes ejercitarte?">How many days per week can you exercise?</label>
                         <select id="days-per-week" name="daysPerWeek" required>
-                            <option value="">Select days</option>
-                            <option value="2">2 days</option>
-                            <option value="3">3 days</option>
-                            <option value="4">4 days</option>
-                            <option value="5">5 days</option>
-                            <option value="6">6 days</option>
-                            <option value="7">7 days</option>
+                            <option value="" data-en="Select days" data-es="Selecciona días">Select days</option>
+                            <option value="2" data-en="2 days" data-es="2 días">2 days</option>
+                            <option value="3" data-en="3 days" data-es="3 días">3 days</option>
+                            <option value="4" data-en="4 days" data-es="4 días">4 days</option>
+                            <option value="5" data-en="5 days" data-es="5 días">5 days</option>
+                            <option value="6" data-en="6 days" data-es="6 días">6 days</option>
+                            <option value="7" data-en="7 days" data-es="7 días">7 days</option>
                         </select>
                     </div>
 
                     <div class="form-group">
-                        <label for="time-per-session">How much time do you have per session?</label>
+                        <label for="time-per-session" data-en="How much time do you have per session?" data-es="¿Cuánto tiempo tienes por sesión?">How much time do you have per session?</label>
                         <select id="time-per-session" name="timePerSession" required>
-                            <option value="">Select duration</option>
-                            <option value="15">15 minutes</option>
-                            <option value="30">30 minutes</option>
-                            <option value="45">45 minutes</option>
-                            <option value="60">1 hour</option>
-                            <option value="90">1.5 hours</option>
-                            <option value="120">2 hours</option>
+                            <option value="" data-en="Select duration" data-es="Selecciona duración">Select duration</option>
+                            <option value="15" data-en="15 minutes" data-es="15 minutos">15 minutes</option>
+                            <option value="30" data-en="30 minutes" data-es="30 minutos">30 minutes</option>
+                            <option value="45" data-en="45 minutes" data-es="45 minutos">45 minutes</option>
+                            <option value="60" data-en="1 hour" data-es="1 hora">1 hour</option>
+                            <option value="90" data-en="1.5 hours" data-es="1.5 horas">1.5 hours</option>
+                            <option value="120" data-en="2 hours" data-es="2 horas">2 hours</option>
                         </select>
                     </div>
 
                     <div class="form-group">
-                        <label for="fitness-level">Current Fitness Level</label>
+                        <label for="fitness-level" data-en="Current Fitness Level" data-es="Nivel Actual de Fitness">Current Fitness Level</label>
                         <select id="fitness-level" name="fitnessLevel" required>
-                            <option value="">Select level</option>
-                            <option value="beginner">Beginner</option>
-                            <option value="intermediate">Intermediate</option>
-                            <option value="advanced">Advanced</option>
+                            <option value="" data-en="Select level" data-es="Selecciona nivel">Select level</option>
+                            <option value="beginner" data-en="Beginner" data-es="Principiante">Beginner</option>
+                            <option value="intermediate" data-en="Intermediate" data-es="Intermedio">Intermediate</option>
+                            <option value="advanced" data-en="Advanced" data-es="Avanzado">Advanced</option>
                         </select>
                     </div>
 
                     <div class="form-group">
-                        <label for="injuries">Do you have any injuries or physical limitations?</label>
-                        <textarea id="injuries" name="injuries" placeholder="Describe any injuries, joint issues, or physical limitations (optional)"></textarea>
-                    </div>
-
-                    <div class="form-group">
-                        <label for="equipment">Available Equipment</label>
-                        <div class="checkbox-group">
-                            <label><input type="checkbox" name="equipment" value="bodyweight"> Bodyweight only</label>
-                            <label><input type="checkbox" name="equipment" value="dumbbells"> Dumbbells</label>
-                            <label><input type="checkbox" name="equipment" value="barbell"> Barbell</label>
-                            <label><input type="checkbox" name="equipment" value="resistance-bands"> Resistance Bands</label>
-                            <label><input type="checkbox" name="equipment" value="cardio-machine"> Cardio Machine</label>
-                            <label><input type="checkbox" name="equipment" value="gym-access"> Full Gym Access</label>
+                        <label class="checkbox-single">
+                            <input type="checkbox" id="has-injuries" name="hasInjuries">
+                            <span data-en="Do you have any injuries or physical limitations?" data-es="¿Tienes alguna lesión o limitación física?">Do you have any injuries or physical limitations?</span>
+                        </label>
+                        <div id="injuries-details" class="conditional-field" style="display: none;">
+                            <textarea id="injuries" name="injuries" placeholder="Describe any injuries, joint issues, or physical limitations" data-en-placeholder="Describe any injuries, joint issues, or physical limitations" data-es-placeholder="Describe cualquier lesión, problema articular o limitación física"></textarea>
                         </div>
                     </div>
 
-                    <button type="submit" class="btn-primary">Generate My Routine</button>
+                    <div class="form-group">
+                        <label for="equipment" data-en="Available Equipment" data-es="Equipo Disponible">Available Equipment</label>
+                        <div class="checkbox-group">
+                            <label><input type="checkbox" name="equipment" value="bodyweight"> <span data-en="Bodyweight only" data-es="Solo peso corporal">Bodyweight only</span></label>
+                            <label><input type="checkbox" name="equipment" value="dumbbells"> <span data-en="Dumbbells" data-es="Mancuernas">Dumbbells</span></label>
+                            <label><input type="checkbox" name="equipment" value="barbell"> <span data-en="Barbell" data-es="Barra">Barbell</span></label>
+                            <label><input type="checkbox" name="equipment" value="resistance-bands"> <span data-en="Resistance Bands" data-es="Bandas de resistencia">Resistance Bands</span></label>
+                            <label><input type="checkbox" name="equipment" value="cardio-machine"> <span data-en="Cardio Machine" data-es="Máquina de cardio">Cardio Machine</span></label>
+                            <label><input type="checkbox" name="equipment" value="gym-access"> <span data-en="Full Gym Access" data-es="Acceso completo al gimnasio">Full Gym Access</span></label>
+                        </div>
+                    </div>
+
+                    <button type="submit" class="btn-primary" data-en="Generate My Routine" data-es="Generar Mi Rutina">Generate My Routine</button>
                 </form>
             </div>
 
             <div id="routine-section" class="section">
-                <h2>Your Personalized Routine</h2>
+                <h2 data-en="Your Personalized Routine" data-es="Tu Rutina Personalizada">Your Personalized Routine</h2>
                 <div id="routine-content"></div>
-                <button id="back-btn" class="btn-secondary">Modify My Goals</button>
+                <button id="back-btn" class="btn-secondary" data-en="Modify My Goals" data-es="Modificar Mis Objetivos">Modify My Goals</button>
             </div>
         </main>
     </div>
